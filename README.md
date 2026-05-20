@@ -162,7 +162,9 @@ ssh azureuser@20.212.106.11 'sudo cp ~/local_rules.xml /var/ossec/etc/rules/loca
 
 ```bash
 # Dari attacker VM atau laptop:
-TARGET=<AGENT_PUBLIC_IP> ./scripts/05-ddos-simulation.sh
+TARGET=20.212.25.217 ./scripts/05-ddos-simulation.sh
+
+TARGET=4.194.3.48  ./scripts/05-ddos-simulation.sh
 ```
 
 Script menyediakan tiga mode:
