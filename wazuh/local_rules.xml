@@ -1,0 +1,39 @@
+<!--
+  Custom rules untuk deteksi DDoS pada Wazuh Manager.
+  Letakkan di: /var/ossec/etc/rules/local_rules.xml
+  Lalu restart: systemctl restart wazuh-manager
+-->
+<group name="ddos,attack,web,custom,">
+
+  <!-- Banyak request HTTP dari satu sumber dalam waktu singkat -->
+  <rule id="100100" level="10" frequency="200" timeframe="30">
+    <if_matched_sid>31100</if_matched_sid>
+    <same_source_ip />
+    <description>Possible HTTP flood: 200+ requests in 30s from same IP</description>
+    <group>ddos,http_flood,</group>
+  </rule>
+
+  <!-- Repeated 4xx/5xx pada window pendek -->
+  <rule id="100101" level="12" frequency="300" timeframe="60">
+    <if_matched_sid>31101</if_matched_sid>
+    <same_source_ip />
+    <description>HTTP error spike from same IP: possible scanning / DoS</description>
+    <group>ddos,web_scan,</group>
+  </rule>
+
+  <!-- Slowloris: koneksi banyak tapi belum complete -->
+  <rule id="100102" level="11" frequency="100" timeframe="120">
+    <if_matched_sid>31108</if_matched_sid>
+    <same_source_ip />
+    <description>Slow HTTP attack pattern detected</description>
+    <group>ddos,slowloris,</group>
+  </rule>
+
+  <!-- Generic: high request rate ke satu URL -->
+  <rule id="100103" level="9" frequency="500" timeframe="60">
+    <if_matched_sid>31100</if_matched_sid>
+    <description>High request rate detected (possible DDoS)</description>
+    <group>ddos,</group>
+  </rule>
+
+</group>
