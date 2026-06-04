@@ -13,7 +13,7 @@
 # =============================================================
 set -euo pipefail
 
-: "${TARGET:?Set TARGET (IP/hostname VM milik Anda).}"
+TARGET="${TARGET:-20.212.25.217}" # Ganti dengan IP target Anda
 MODE="${MODE:-http}"
 DURATION="${DURATION:-60}"
 
@@ -26,9 +26,20 @@ echo "============================================================"
 read -rp "Lanjutkan? (yes/no) " ans
 [ "$ans" = "yes" ] || { echo "Dibatalkan."; exit 0; }
 
+_APT_UPDATED=0
+
 install_if_missing () {
   local pkg=$1
-  command -v "$pkg" >/dev/null 2>&1 || sudo apt-get install -y "$pkg"
+  command -v "$pkg" >/dev/null 2>&1 && return 0
+  
+  # Update apt cache on first install attempt
+  if [ $_APT_UPDATED -eq 0 ]; then
+    echo "==> Updating apt cache..."
+    sudo apt-get update -qq
+    _APT_UPDATED=1
+  fi
+  
+  sudo apt-get install -y --fix-missing "$pkg" 2>/dev/null || true
 }
 
 case "$MODE" in

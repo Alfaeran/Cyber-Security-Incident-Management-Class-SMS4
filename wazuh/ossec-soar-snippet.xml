@@ -39,6 +39,24 @@
   <alert_format>json</alert_format>
 </integration>
 
+<!-- Discord - Malware Detection Alerts -->
+<integration>
+  <name>custom-discord-malware</name>
+  <hook_url>https://discord.com/api/webhooks/REPLACE_ME</hook_url>
+  <level>10</level>
+  <group>malware,suspicious_execution,file_integrity,backdoor,trojan,file_creation,download,code_injection,trojan_beacon</group>
+  <alert_format>json</alert_format>
+</integration>
+
+<!-- Discord - Critical Malware Alerts (Level 12+) -->
+<integration>
+  <name>custom-discord-critical</name>
+  <hook_url>https://discord.com/api/webhooks/REPLACE_CRITICAL_ME</hook_url>
+  <level>12</level>
+  <group>malware</group>
+  <alert_format>json</alert_format>
+</integration>
+
 <!-- Slack (built-in, no extra script) -->
 <integration>
   <name>slack</name>
