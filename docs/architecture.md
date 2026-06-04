@@ -11,6 +11,10 @@
   - `9200/tcp` indexer API
   - `55000/tcp` Wazuh API
   - `443/tcp` dashboard
+# Tambah key teman ke semua VM
+az vm user update --resource-group rg-wazuh --name wazuh-manager --username azureuser --ssh-key-value "$(Get-Content ~/.ssh/teman.pub)"
+az vm user update --resource-group rg-wazuh --name wazuh-agent-1 --username azureuser --ssh-key-value "$(Get-Content ~/.ssh/teman.pub)"
+az vm user update --resource-group rg-wazuh --name wazuh-agent-2 --username azureuser --ssh-key-value "$(Get-Content ~/.ssh/teman.pub)"
 
 ### 2. Wazuh Agent + Target (VM-2 & VM-3)
 - **Role:** Endpoint yang dipantau + target serangan

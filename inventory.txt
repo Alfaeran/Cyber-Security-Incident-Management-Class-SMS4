@@ -19,6 +19,7 @@ wazuh-agent-2  public=4.194.3.48  private=10.10.1.6
   indexer_username: 'kibanaro'
   indexer_password: 'Ywx1t4e2DEyY1eDelYniD1+iCZRi+tO.'
 
+
 # Filebeat user for CRUD operations on Wazuh indices
   indexer_username: 'logstash'
   indexer_password: 'f6AKPub5Twdnh8pO*tKoDuioRz1e+A2+'
