@@ -17,11 +17,38 @@
   <timeout_allowed>yes</timeout_allowed>
 </command>
 
+<!-- DDoS Auto-Block Response -->
 <active-response>
   <command>firewall-drop</command>
   <location>local</location>
   <rules_id>100100,100101,100102,100103</rules_id>
   <timeout>600</timeout>
+</active-response>
+
+<!-- =========================================================
+     LAYER 1B — Malware Mitigation (auto block process/IP)
+     ========================================================= -->
+
+<!-- Kill suspicious process (Rule 100200: execution from /tmp) -->
+<command>
+  <name>kill-process</name>
+  <executable>kill-process</executable>
+  <timeout_allowed>yes</timeout_allowed>
+</command>
+
+<active-response>
+  <command>kill-process</command>
+  <location>local</location>
+  <rules_id>100200,100202,100203</rules_id>
+  <timeout>300</timeout>
+</active-response>
+
+<!-- Firewall block for trojan beacon (Rule 100206) -->
+<active-response>
+  <command>firewall-drop</command>
+  <location>local</location>
+  <rules_id>100206</rules_id>
+  <timeout>1800</timeout>
 </active-response>
 
 
